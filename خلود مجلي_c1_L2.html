@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>JavaScript Examples</h1>
+
+<script>
+    var name="ali"
+    var name="khlod"
+    Console.log(name); 
+
+
+</script>
+<!-- using innerHTML  -->
+<h1>My First Web Page</h1>
+<p>My First Paragraph</p>
+<h2>innerHTML</h2>
+<p id="demoint"></p>
+
+<script>
+document.getElementById("demoint").innerHTML = "<strong>Hello World</strong>";
+</script>
+
+<!--  using innerText -->
+<p id="demoText"></p>
+
+<script>
+document.getElementById("demoText").innerText = "Hello World";
+</script>
+
+<!--  Using document.write() -->
+<button type="button" onclick="document.write(5 + 6)">Try it</button>
+
+<!--  using window.alert -->
+<button type="button" onclick="window.alert(5 + 6)">عرض تنبيه باستخدام window .alert</button>
+
+<!-- مثال alert -->
+<h2>alert</h2>
+<button type="button" onclick="alert(5 + 6)">عرض تنبيه باستخدام alert</button>
+
+<!-- أمثلة console.log -->
+<script>
+console.log('hello,students');
+
+var id = 24;
+let id2 = 23;
+let name = "Mohammed";
+let avg = 88.65;
+
+console.log("std_num:", id, "std_name:", name, "std_avg:", avg);
+</script>
+
+<!-- مثال إعادة إسناد var -->
+<script>
+(function () {
+    var userName = "ali";
+    userName = "khlood";
+    console.log(userName);
+})();
+</script>
+
+<script>
+try {
+    new Function('let userName = "ali"; let userName = "aymen"; console.log(userName);')();
+} catch (error) {
+    console.log(error.message);
+}
+</script>
+
+<h2>JavaScript Print</h2>
+<button type="button" onclick="window.print()">Print this page</button>
+
+</body>
+</html>
