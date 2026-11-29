@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>  jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px;
+      line-height: 1.8;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    h1, h2 {
+      color: #087e8b;
+    }
+
+    section {
+      background: white;
+      padding: 18px;
+      margin: 18px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+
+    button, input, select {
+      font: inherit;
+      padding: 8px 12px;
+      margin: 5px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      background: #087e8b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .highlight {
+      background: #fff2b2;
+      border: 2px solid #e0a800;
+      padding: 8px;
+    }
+
+    .box {
+      width: 120px;
+      height: 90px;
+      background: #39a9db;
+      margin: 12px 0;
+      border-radius: 8px;
+    }
+
+    .result {
+      min-height: 28px;
+      padding: 8px;
+      background: #eef6f7;
+      border-radius: 6px;
+      white-space: pre-wrap;
+    }
+
+    #animationBox {
+      width: 80px;
+      height: 60px;
+      background: #f28f3b;
+      position: relative;
+      right: 0;
+      border-radius: 8px;
+    }
+
+    [data-kind="special"] {
+      color: #b42318;
+      font-weight: bold;
+    }
+
+    #loadContent {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>تطبيق عملي شامل على jQuery</h1>
+  <p>اضغط الأزرار وجرب الأمثلة. يلزم الاتصال بالإنترنت لتحميل مكتبة jQuery.</p>
+
+  <!-- المحددات وصيغة jQuery -->
+  <section>
+    <h2>المحددات وصيغة jQuery</h2>
+    <p id="selectorParagraph">هذه فقرة لها محدد ID.</p>
+    <p class="selectorClass">هذه فقرة لها محدد Class.</p>
+    <p data-kind="special">هذه فقرة محددة بواسطة الخاصية.</p>
+    <button id="selectorButton">تطبيق المحددات</button>
+    <div id="selectorResult" class="result"></div>
+  </section>
+
+  <!-- الإظهار والإخفاء -->
+  <section>
+    <h2>الإظهار والإخفاء Display</h2>
+    <p id="displayText">يمكن إخفاء هذا النص وإظهاره والتبديل بين الحالتين.</p>
+    <button id="hideButton">إخفاء</button>
+    <button id="showButton">إظهار</button>
+    <button id="toggleButton">تبديل</button>
+  </section>
+
+  <!-- أحداث الفأرة -->
+  <section>
+    <h2>أحداث الفأرة Mouse Events</h2>
+    <button id="mouseButton">انقر أو انقر مرتين</button>
+    <div id="mouseArea" class="result">مرر مؤشر الفأرة هنا أو اضغط زر الفأرة.</div>
+    <div id="mouseResult" class="result"></div>
+  </section>
+
+  <!-- أحداث لوحة المفاتيح -->
+  <section>
+    <h2>أحداث لوحة المفاتيح Keyboard Events</h2>
+    <input id="keyboardInput" type="text" placeholder="اكتب أي شيء هنا">
+    <div id="keyboardResult" class="result"></div>
+  </section>
+
+  <!-- أحداث النماذج -->
+  <section>
+    <h2>أحداث النماذج Form Events</h2>
+    <form id="studentForm">
+      <label for="studentName">الاسم:</label>
+      <input id="studentName" type="text" required placeholder="اكتب اسمك">
+
+      <label for="studentCourse">المقرر:</label>
+      <select id="studentCourse">
+        <option value="jQuery">jQuery</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="HTML">HTML</option>
+      </select>
+
+      <button type="submit">إرسال</button>
+    </form>
+    <div id="formResult" class="result"></div>
+  </section>
+
+  <!-- التأثيرات Fade و Slide -->
+  <section>
+    <h2>التأثيرات Fade و Slide</h2>
+    <div id="effectBox" class="box"></div>
+    <button id="fadeInButton">Fade In</button>
+    <button id="fadeOutButton">Fade Out</button>
+    <button id="fadeToggleButton">Fade Toggle</button>
+    <button id="fadeToButton">Fade To</button>
+    <button id="slideDownButton">Slide Down</button>
+    <button id="slideUpButton">Slide Up</button>
+    <button id="slideToggleButton">Slide Toggle</button>
+  </section>
+
+  <!-- التحريك والتوقيف -->
+  <section>
+    <h2>التحريك Animation والتوقيف Stop</h2>
+    <div id="animationBox"></div>
+    <button id="animateButton">تشغيل الحركة</button>
+    <button id="stopButton">إيقاف الحركة</button>
+    <button id="resetAnimationButton">إعادة الشكل</button>
+  </section>
+
+  <!-- التعامل مع محتوى HTML و DOM -->
+  <section>
+    <h2>التعامل مع محتوى HTML و DOM</h2>
+    <p id="contentParagraph">النص الأصلي.</p>
+    <input id="contentInput" class="text-box" type="text" value="قيمة الحقل">
+    <button id="setTextButton">تعيين text</button>
+    <button id="getTextButton">قراءة text</button>
+    <button id="setHtmlButton">تعيين html</button>
+    <button id="getHtmlButton">قراءة html</button>
+    <button id="getValueButton">قراءة val</button>
+    <button id="setValueButton">تعيين val</button>
+    <button id="changeAttrButton">تغيير attr</button>
+    <div id="contentResult" class="result"></div>
+  </section>
+
+  <!-- التعامل مع الأصناف CSS Classes -->
+  <section>
+    <h2>التعامل مع الأصناف CSS Classes</h2>
+    <p id="classParagraph">اضغط الأزرار لتغيير الصنف.</p>
+    <button id="addClassButton">addClass</button>
+    <button id="removeClassButton">removeClass</button>
+    <button id="toggleClassButton">toggleClass</button>
+  </section>
+
+  <!-- التعامل مع CSS -->
+  <section>
+    <h2>التعامل مع CSS</h2>
+    <p id="cssParagraph">سيتم تغيير خصائص CSS لهذه الفقرة.</p>
+    <button id="readCssButton">قراءة لون النص</button>
+    <button id="setCssButton">تغيير خاصية واحدة</button>
+    <button id="setManyCssButton">تغيير عدة خصائص</button>
+    <div id="cssResult" class="result"></div>
+  </section>
+
+  <!-- التعامل مع AJAX -->
+  <section>
+    <h2>التعامل مع AJAX</h2>
+    <button id="loadButton">تحميل محتوى الصفحة باستخدام load</button>
+    <button id="getButton">إرسال GET</button>
+    <button id="postButton">إرسال POST</button>
+    <div id="ajaxResult" class="result"></div>
+  </section>
+
+  <div id="loadContent">
+    <h3>تم تحميل هذا المحتوى باستخدام jQuery load()</h3>
+    <p>هذا المحتوى موجود داخل الصفحة نفسها.</p>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+
+      // المحددات وصيغة jQuery
+      $("#selectorButton").click(function () {
+        $("#selectorParagraph").css("color", "blue");
+        $(".selectorClass").addClass("highlight");
+        $("[data-kind='special']").text("تم الوصول إلى العنصر بواسطة محدد الخاصية.");
+        $("#selectorResult").text("تم تطبيق المحددات.");
+      });
+
+      // الإظهار والإخفاء
+      $("#hideButton").click(function () {
+        $("#displayText").hide(400);
+      });
+
+      $("#showButton").click(function () {
+        $("#displayText").show(400);
+      });
+
+      $("#toggleButton").click(function () {
+        $("#displayText").toggle(400);
+      });
+
+      // أحداث الفأرة
+      $("#mouseButton").on("click", function () {
+        $("#mouseResult").text("حدث click");
+      });
+
+      $("#mouseButton").on("dblclick", function () {
+        $("#mouseResult").text("حدث dblclick");
+      });
+
+      $("#mouseArea").on("mouseenter", function () {
+        $(this).css("background-color", "#d1fae5").text("حدث mouseenter");
+      });
+
+      $("#mouseArea").on("mouseleave", function () {
+        $(this).css("background-color", "#eef6f7").text("حدث mouseleave");
+      });
+
+      $("#mouseArea").on("mousedown", function () {
+        $("#mouseResult").text("حدث mousedown");
+      });
+
+      $("#mouseArea").on("mouseup", function () {
+        $("#mouseResult").text("حدث mouseup");
+      });
+
+      $("#mouseButton").hover(
+        function () {
+          $(this).text("المؤشر فوق الزر");
+        },
+        function () {
+          $(this).text("انقر أو انقر مرتين");
+        }
+      );
+
+      // أحداث لوحة المفاتيح
+      $("#keyboardInput").on("keydown", function () {
+        $("#keyboardResult").text("حدث keydown");
+      });
+
+      $("#keyboardInput").on("keyup", function () {
+        $("#keyboardResult").text("حدث keyup، النص الحالي: " + $(this).val());
+      });
+
+      $("#keyboardInput").on("keypress", function () {
+        $("#keyboardResult").text("حدث keypress");
+      });
+
+      // أحداث النماذج
+      $("#studentName").on("focus", function () {
+        $(this).css("background-color", "#fff2b2");
+      });
+
+      $("#studentName").on("blur", function () {
+        $(this).css("background-color", "white");
+      });
+
+      $("#studentCourse").on("change", function () {
+        $("#formResult").text("تم اختيار المقرر: " + $(this).val());
+      });
+
+      $("#studentForm").on("submit", function (event) {
+        event.preventDefault();
+        $("#formResult").text(
+          "الاسم: " + $("#studentName").val() +
+          " | المقرر: " + $("#studentCourse").val()
+        );
+      });
+
+      // التأثيرات Fade و Slide
+      $("#fadeInButton").click(function () {
+        $("#effectBox").fadeIn(600);
+      });
+
+      $("#fadeOutButton").click(function () {
+        $("#effectBox").fadeOut(600);
+      });
+
+      $("#fadeToggleButton").click(function () {
+        $("#effectBox").fadeToggle(600);
+      });
+
+      $("#fadeToButton").click(function () {
+        $("#effectBox").fadeTo(600, 0.35);
+      });
+
+      $("#slideDownButton").click(function () {
+        $("#effectBox").slideDown(600);
+      });
+
+      $("#slideUpButton").click(function () {
+        $("#effectBox").slideUp(600);
+      });
+
+      $("#slideToggleButton").click(function () {
+        $("#effectBox").slideToggle(600);
+      });
+
+      // التحريك والتوقيف
+      $("#animateButton").click(function () {
+        $("#animationBox").animate({
+          right: "+=180px",
+          width: "120px",
+          height: "90px",
+          opacity: 0.5
+        }, 1000);
+      });
+
+      $("#stopButton").click(function () {
+        $("#animationBox").stop();
+      });
+
+      $("#resetAnimationButton").click(function () {
+        $("#animationBox").stop(true, true).css({
+          right: "0",
+          width: "80px",
+          height: "60px",
+          opacity: 1
+        });
+      });
+
+       $("#setTextButton").click(function () {
+        $("#contentParagraph").text("تم تعيين النص باستخدام text().");
+      });
+
+      $("#getTextButton").click(function () {
+        $("#contentResult").text($("#contentParagraph").text());
+      });
+
+      $("#setHtmlButton").click(function () {
+        $("#contentParagraph").html(
+          "تم تعيين النص مع <strong>وسم HTML</strong> باستخدام html()."
+        );
+      });
+
+      $("#getHtmlButton").click(function () {
+        $("#contentResult").text($("#contentParagraph").html());
+      });
+
+      $("#getValueButton").click(function () {
+        $("#contentResult").text($("#contentInput").val());
+      });
+
+      $("#setValueButton").click(function () {
+        $("#contentInput").val("تم تغيير القيمة باستخدام val()");
+      });
+
+      $("#changeAttrButton").click(function () {
+        $("#contentInput").attr("type", "password");
+        $("#contentResult").text(
+          "قيمة type الحالية: " + $("#contentInput").attr("type")
+        );
+      });
+
+       $("#addClassButton").click(function () {
+        $("#classParagraph").addClass("highlight");
+      });
+
+      $("#removeClassButton").click(function () {
+        $("#classParagraph").removeClass("highlight");
+      });
+
+      $("#toggleClassButton").click(function () {
+        $("#classParagraph").toggleClass("highlight");
+      });
+
+      // التعامل مع CSS
+      $("#readCssButton").click(function () {
+        $("#cssResult").text(
+          "لون النص الحالي: " + $("#cssParagraph").css("color")
+        );
+      });
+
+      $("#setCssButton").click(function () {
+        $("#cssParagraph").css("color", "red");
+      });
+
+      $("#setManyCssButton").click(function () {
+        $("#cssParagraph").css({
+          color: "#087e8b",
+          backgroundColor: "#e0f2fe",
+          fontSize: "22px",
+          border: "2px solid #087e8b",
+          padding: "10px"
+        });
+      });
+
+      // التعامل مع AJAX
+      $("#loadButton").click(function () {
+        const pageUrl = window.location.href.split("#")[0];
+        $("#ajaxResult").load(pageUrl + " #loadContent");
+      });
+
+      $("#getButton").click(function () {
+        $("#ajaxResult").text("جارٍ إرسال GET...");
+
+        $.get("https://jsonplaceholder.typicode.com/posts/1", function (data) {
+          $("#ajaxResult").text("GET: " + JSON.stringify(data, null, 2));
+        }).fail(function () {
+          $("#ajaxResult").text("تعذر إرسال GET. تحقق من اتصال الإنترنت.");
+        });
+      });
+
+      $("#postButton").click(function () {
+        $("#ajaxResult").text("جارٍ إرسال POST...");
+
+        $.post(
+          "https://jsonplaceholder.typicode.com/posts",
+          {
+            title: "تجربة jQuery",
+            body: "مثال على إرسال البيانات باستخدام POST",
+            userId: 1
+          },
+          function (data) {
+            $("#ajaxResult").text("POST: " + JSON.stringify(data, null, 2));
+          },
+          "json"
+        ).fail(function () {
+          $("#ajaxResult").text("تعذر إرسال POST. تحقق من اتصال الإنترنت.");
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
